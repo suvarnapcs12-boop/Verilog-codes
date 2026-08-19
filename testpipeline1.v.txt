@@ -1,0 +1,21 @@
+module testbench;
+  parameter N=10;
+  reg [N-1:0] A,B,C,D;
+  reg CLK;
+  wire [N-1:0] F;
+  pipe_ex DUT (F,A,B,C,D,CLK);
+  initial CLK = 0;
+  always #10 CLK = ~CLK;
+  initial
+    begin
+      #5 A=10; B=12; C=6;D=3;
+      #20 B=10; C=5; D=3;
+    end
+  initial 
+    begin 
+      $dumpfile("pipe.vcd");
+      $dumpvars(0,testbench);
+      $monitor($time,"A=%d,B=%d,C=%d,D=%d,F=%d",A,B,C,D,F);
+      # 300 $finish;
+    end 
+endmodule

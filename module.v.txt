@@ -1,0 +1,11 @@
+module ex (A,B,C,D,E,F,Y);
+	input A,B,C,D,E,F;
+	output Y;
+	wire t,r,q;
+	nand #1 g1(t,A,B);
+	and #2 g2(r,C,~B,D);
+	nor #1 g3(q,E,F);
+	nand #1 g4(Y,t,r,q);
+	
+	
+endmodule

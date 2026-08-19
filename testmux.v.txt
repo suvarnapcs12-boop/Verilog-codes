@@ -1,0 +1,16 @@
+module testmux;
+	reg [15:0]a;
+	reg [3:0]b;
+	wire f;
+	mux m (a,b,f);
+	initial
+		begin
+			$dumpfile("mux.vcd");
+			$dumpvars(0,testmux);
+			$monitor($time," a=%h, b=%h, f=%b ",a,b,f);
+			#5 a=16'hABCD; b=4'h4;
+			#5 b=4'h7;
+			#5 b=4'hA;
+			#5 $finish;
+		end
+endmodule

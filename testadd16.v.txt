@@ -1,0 +1,16 @@
+module testadd16;
+	reg [15:0] X,Y;
+	wire [15:0] Z;
+	wire A,B,C,D,E;
+	add16 DUT (X,Y,Z,A,B,C,D,E);
+	initial
+		begin
+			$dumpfile("add16.vcd");
+			$dumpvars(0,testadd16);
+			$monitor($time,"X=%h,Y=%h,Z=%h,Sign=%b,Carry=%b,Parity=%b,Zero=%b,Overflow=%b",X,Y,Z,A,B,C,D,E);
+			#5 X=16'h8fff; Y=16'h8000;
+			#5 X=16'hfffe; Y=16'h0002;
+			#5 X=16'hAAAA; Y=16'h5555;
+			#5 $finish;
+		end	
+endmodule
